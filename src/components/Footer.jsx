@@ -1,52 +1,64 @@
-import { Github, Linkedin, Mail } from "lucide-react";
-import { memo } from "react";
+import { ArrowUp, Github } from "lucide-react";
+import { PROFILE } from "../data/profile";
 
-// Social links data outside the component for efficiency
-const socialLinks = [
-  {
-    href: "https://github.com/shashank2401",
-    title: "GitHub",
-    icon: Github,
-  },
-  {
-    href: "https://www.linkedin.com/in/shashankraj2401/",
-    title: "LinkedIn",
-    icon: Linkedin,
-  },
-  {
-    href: "mailto:shashankraj0124@gmail.com",
-    title: "Email",
-    icon: Mail,
-  },
-];
-
-const Footer = memo(() => {
+function XIcon({ className }) {
   return (
-    <footer className="w-full bg-muted/30 border-t border-border pt-8 pb-10 mt-32">
-      <div className="max-w-5xl mx-auto px-4 sm:px-8 flex flex-col items-center text-center gap-5">
-        <div className="text-sm text-muted-foreground">
-          © 2025 Shashank Raj. All rights reserved.
-        </div>
-        <div className="flex justify-center gap-6">
-          {socialLinks.map(({ href, title, icon: Icon }) => (
-            <a
-              key={title}
-              href={href}
-              title={title}
-              aria-label={title}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-muted-foreground hover:text-primary transition-transform duration-200 hover:scale-110"
-            >
-              <Icon className="w-5 h-5 sm:w-6 sm:h-6" />
-            </a>
-          ))}
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className={className}>
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+export default function Footer() {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  return (
+    <footer
+      className="py-10 px-4 sm:px-6 border-t"
+      style={{ borderColor: "var(--border-subtle)" }}
+    >
+      <div className="mx-auto max-w-5xl flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p className="font-mono-meta text-xs" style={{ color: "var(--ink-muted)" }}>
+          © {new Date().getFullYear()} {PROFILE.name}
+        </p>
+
+        <div className="flex items-center gap-5">
+          <a
+            href={PROFILE.socials.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub"
+            className="transition-colors duration-200 hover:text-[var(--ink)]"
+            style={{ color: "var(--ink-secondary)" }}
+          >
+            <Github className="w-4 h-4" />
+          </a>
+
+          <a
+            href={PROFILE.socials.x}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="X"
+            className="transition-colors duration-200 hover:text-[var(--ink)]"
+            style={{ color: "var(--ink-secondary)" }}
+          >
+            <XIcon className="w-3.5 h-3.5" />
+          </a>
+
+          <button
+            type="button"
+            onClick={scrollToTop}
+            aria-label="Back to top"
+            className="inline-flex items-center gap-1 font-mono-meta text-xs transition-colors duration-200 hover:text-[var(--ink)] hover:cursor-pointer"
+            style={{ color: "var(--ink-secondary)" }}
+          >
+            <span>Top</span>
+            <ArrowUp className="w-3.5 h-3.5" />
+          </button>
         </div>
       </div>
     </footer>
   );
-});
-
-Footer.displayName = "Footer";
-
-export default Footer;
+}
