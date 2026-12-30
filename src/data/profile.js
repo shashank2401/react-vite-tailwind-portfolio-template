@@ -136,8 +136,3 @@ export const SKILLS = [
   },
 ];
 
-// Contact form uses Web3Forms (https://web3forms.com) — 100% free, no backend needed.
-// Add VITE_WEB3FORMS_KEY in Vercel Environment Variables (or paste your key below).
-export const CONTACT_CONFIG = {
-  web3formsAccessKey: import.meta.env.VITE_WEB3FORMS_KEY || "",
-};

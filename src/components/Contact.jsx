@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { AlertCircle, ArrowUpRight, CheckCircle2, Loader2, Send } from "lucide-react";
-import { CONTACT_CONFIG, PROFILE } from "../data/profile";
+import { PROFILE } from "../data/profile";
 
 export default function Contact() {
   const [status, setStatus] = useState("idle"); // idle | loading | success | error
@@ -12,51 +12,43 @@ export default function Contact() {
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    // Honeypot check
     if (formData.get("botcheck")) return;
-
-    const accessKey = CONTACT_CONFIG.web3formsAccessKey?.trim();
-    if (!accessKey) {
-      setStatus("error");
-      setFeedback(
-        "Contact form isn't wired up yet — add your free Web3Forms key to VITE_WEB3FORMS_KEY (or DM me on X)."
-      );
-      return;
-    }
 
     setStatus("loading");
     setFeedback("Sending message...");
 
     try {
-      const payload = {
-        access_key: accessKey,
-        subject: `Portfolio message from ${formData.get("name")}`,
-        from_name: "Shashank Portfolio",
-        name: formData.get("name"),
-        email: formData.get("email"),
-        message: formData.get("message"),
-      };
-
-      const res = await fetch("https://api.web3forms.com/submit", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          name: formData.get("name"),
+          email: formData.get("email"),
+          message: formData.get("message"),
+          botcheck: formData.get("botcheck") ? "1" : "",
+        }),
       });
 
-      const result = await res.json();
-      if (res.ok && result.success) {
+      const contentType = res.headers.get("content-type") || "";
+      const result = contentType.includes("application/json") ? await res.json() : {};
+
+      if (res.ok && result.ok) {
         setStatus("success");
-        setFeedback("Thanks for reaching out — your message is on its way.");
+        setFeedback("Thanks for reaching out — your message is in my inbox.");
         form.reset();
       } else {
-        throw new Error(result.message || "Submission failed");
+        throw new Error(
+          result.error || "Couldn't send right now. Please try again or reach out on X."
+        );
       }
-    } catch {
+    } catch (err) {
       setStatus("error");
-      setFeedback("Couldn't send right now. Please try again or reach out on X.");
+      setFeedback(
+        err?.message || "Couldn't send right now. Please try again or reach out on X."
+      );
     }
   };
 
