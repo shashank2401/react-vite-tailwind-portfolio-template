@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { EDUCATION, SKILLS } from "../data/profile";
+import { EDUCATION, EXPERIENCE, SKILLS } from "../data/profile";
 
 export default function SkillsAndEducation() {
   return (
@@ -14,21 +14,60 @@ export default function SkillsAndEducation() {
             03 / Background & Stack
           </p>
           <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
-            Skills & Education
+            Skills & Background
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* Education Card — IIT (BHU) Varanasi */}
+          {/* Experience & Education Card */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between"
+            className="lg:col-span-5 surface-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between gap-7"
           >
+            {/* Experience */}
             <div>
-              <div className="flex items-center justify-between gap-3 mb-6">
+              <span
+                className="block font-mono-meta text-xs uppercase tracking-[0.16em] mb-4"
+                style={{ color: "var(--ink-muted)" }}
+              >
+                Experience
+              </span>
+              {EXPERIENCE.map((exp) => (
+                <div key={exp.company} className="flex items-start justify-between gap-3">
+                  <div>
+                    <p className="text-lg font-semibold text-[var(--ink)] leading-snug">
+                      {exp.company}
+                    </p>
+                    <p
+                      className="text-sm mt-0.5"
+                      style={{ color: "var(--ink-secondary)" }}
+                    >
+                      {exp.role}
+                    </p>
+                  </div>
+                  <span
+                    className="font-mono-meta text-[11px] px-2.5 py-1 rounded-lg border flex-shrink-0"
+                    style={{
+                      borderColor: "var(--border-subtle)",
+                      backgroundColor: "var(--bg-subtle)",
+                      color: "var(--accent)",
+                    }}
+                  >
+                    {exp.tag}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Education — IIT (BHU) Varanasi (no CGPA) */}
+            <div
+              className="pt-6 border-t"
+              style={{ borderColor: "var(--border-subtle)" }}
+            >
+              <div className="flex items-center justify-between gap-3 mb-4">
                 <span
                   className="font-mono-meta text-xs uppercase tracking-[0.16em]"
                   style={{ color: "var(--ink-muted)" }}
@@ -43,9 +82,9 @@ export default function SkillsAndEducation() {
                 </span>
               </div>
 
-              <div className="flex items-center gap-4 mb-5">
+              <div className="flex items-center gap-4">
                 <div
-                  className="w-12 h-12 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center p-1.5 border bg-white"
+                  className="w-11 h-11 rounded-xl overflow-hidden flex-shrink-0 flex items-center justify-center p-1.5 border bg-white"
                   style={{ borderColor: "var(--border-subtle)" }}
                 >
                   <img
@@ -60,10 +99,10 @@ export default function SkillsAndEducation() {
                     href={EDUCATION.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 text-lg font-semibold leading-snug text-[var(--ink)] hover:underline underline-offset-4"
+                    className="inline-flex items-center gap-1 text-base font-semibold leading-snug text-[var(--ink)] hover:underline underline-offset-4"
                   >
                     <span>{EDUCATION.shortName}</span>
-                    <ArrowUpRight className="w-4 h-4 opacity-60 flex-shrink-0" />
+                    <ArrowUpRight className="w-3.5 h-3.5 opacity-60 flex-shrink-0" />
                   </a>
                   <p
                     className="text-sm mt-0.5"
@@ -73,21 +112,6 @@ export default function SkillsAndEducation() {
                   </p>
                 </div>
               </div>
-            </div>
-
-            <div
-              className="flex items-center justify-between pt-4 mt-4 border-t"
-              style={{ borderColor: "var(--border-subtle)" }}
-            >
-              <span
-                className="text-xs uppercase font-mono-meta tracking-wider"
-                style={{ color: "var(--ink-muted)" }}
-              >
-                Current CGPA
-              </span>
-              <span className="font-mono-meta text-sm font-semibold text-[var(--ink)]">
-                {EDUCATION.cgpa}
-              </span>
             </div>
           </motion.div>
 

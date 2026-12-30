@@ -22,18 +22,18 @@ export default function Projects() {
             className="text-sm sm:text-base max-w-md"
             style={{ color: "var(--ink-secondary)" }}
           >
-            Tools, visualizers, and algorithmic utilities built with a focus on speed and clarity.
+            Selected engineering builds — more on the way.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {PROJECTS.map((project, index) => (
             <motion.article
               key={project.id}
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, delay: (index % 2) * 0.08 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
               className="surface-card surface-card-interactive group rounded-2xl p-6 flex flex-col justify-between"
             >
               <div>
@@ -74,7 +74,7 @@ export default function Projects() {
                   </div>
                 </div>
 
-                <h3 className="text-xl font-semibold tracking-[-0.015em] text-[var(--ink)] mb-2.5">
+                <h3 className="text-lg font-semibold tracking-[-0.015em] text-[var(--ink)] mb-2.5">
                   {project.title}
                 </h3>
 
@@ -86,7 +86,10 @@ export default function Projects() {
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-2 pt-4 border-t" style={{ borderColor: "var(--border-subtle)" }}>
+              <div
+                className="flex flex-wrap gap-1.5 pt-4 border-t"
+                style={{ borderColor: "var(--border-subtle)" }}
+              >
                 {project.tags.map((tag) => (
                   <span
                     key={tag}

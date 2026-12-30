@@ -5,24 +5,29 @@ export const PROFILE = {
   name: "Shashank",
   handle: "@ryuzaki2401",
   avatar: "/assets/avatar.png",
-  role: "Competitive Programmer & Software Developer",
-  institution: "IIT (BHU) Varanasi",
-  headlineLead: "Building clean software &",
-  headlineAccent: "solving hard problems.",
-  bio: "Undergrad at IIT (BHU) Varanasi obsessed with algorithms, systems thinking, and crafting fast, uncluttered web interfaces. I spend my time competing on Codeforces, LeetCode, and CodeChef — and turning ideas into focused software.",
+  subtitle: "Software Developer",
+  headlineLead: "Engineering systems &",
+  headlineAccent: "agentic software.",
+  bio: "Upcoming SDE and former Software Engineering Intern at Microsoft. Currently focused on AI agents, developer tools, and building fast, thoughtful software — with roots in competitive programming.",
   socials: {
     github: "https://github.com/shashank2401",
     x: "https://x.com/ryuzaki2401",
-    codolio: "https://codolio.com/profile/shashank24",
   },
 };
+
+export const EXPERIENCE = [
+  {
+    company: "Microsoft",
+    role: "Software Engineering Intern",
+    tag: "SWE Intern",
+  },
+];
 
 export const EDUCATION = {
   institution: "Indian Institute of Technology (BHU) Varanasi",
   shortName: "IIT (BHU) Varanasi",
   degree: "B.Tech in Civil Engineering",
   period: "2023 — 2027",
-  cgpa: "8.14 / 10",
   logo: "/assets/logos/iit_bhu.png",
   url: "https://iitbhu.ac.in",
 };
@@ -74,36 +79,14 @@ export const CP_PROFILES = {
   },
 };
 
-export const CP_HIGHLIGHTS = [
+export const CP_RECOGNITIONS = [
   {
-    metric: "900+",
-    label: "Problems solved across competitive programming platforms",
-    href: "https://codolio.com/profile/shashank24",
+    event: "Meta Hacker Cup '25",
+    detail: "Global Rank 1209 in Round 2 · Top 2000 prize bracket",
   },
   {
-    metric: "100+",
-    label: "Rated contests participated across CF, CC & LeetCode",
-    href: "https://codolio.com/profile/shashank24",
-  },
-  {
-    metric: "Rank 99",
-    label: "Top 100 finish in CodeChef Starters 154 (Div. 4)",
-    href: "https://www.codechef.com/rankings/START154D?itemsPerPage=100&order=asc&page=1&sortBy=rank",
-  },
-  {
-    metric: "Rank 120",
-    label: "Global finish in CodeChef Starters 187 (Div. 2)",
-    href: "https://www.codechef.com/rankings/START187B?itemsPerPage=100&order=asc&page=1&sortBy=rank",
-  },
-  {
-    metric: "Rank 755",
-    label: "Global finish in Codeforces Round 1027 (Div. 3)",
-    href: "https://codeforces.com/contest/2114/standings/participant/211255102#p211255102",
-  },
-  {
-    metric: "Rank 849",
-    label: "Global finish in Codeforces Round 1012 (Div. 2)",
-    href: "https://codeforces.com/contest/2090/standings/participant/206688395#p206688395",
+    event: "IICPC CodeFest '26",
+    detail: "Rank 1920 of 13,000+ in Global Prelims",
   },
 ];
 
@@ -113,79 +96,43 @@ export const PROJECTS = [
     title: "Codeforces Visualizer",
     category: "Web App",
     description:
-      "Minimal web app to inspect and compare Codeforces profiles side-by-side with rating trajectories, verdict breakdowns, and problem difficulty charts.",
+      "Fast, distraction-free web app to inspect and compare Codeforces profiles side-by-side with rating trajectories, verdict breakdowns, and difficulty analytics.",
     tags: ["React", "Vite", "Tailwind CSS", "Codeforces API"],
     demo: "https://cf-visualizer-rho.vercel.app",
     code: "https://github.com/shashank2401/cf-visualizer",
   },
   {
     id: "02",
-    title: "GitHub Profile Visualizer",
-    category: "Web App",
-    description:
-      "Interactive explorer for GitHub accounts featuring repository insights, language distributions, activity timelines, and side-by-side profile comparisons.",
-    tags: ["React", "Vite", "Tailwind CSS", "GitHub API"],
-    demo: "https://github-profile-visualizer-six.vercel.app/",
-    code: "https://github.com/shashank2401/github-profile-visualizer",
-  },
-  {
-    id: "03",
     title: "Pathfinding Visualizer",
     category: "Systems & Graphics",
     description:
-      "Real-time C++ and SFML visualizer for Dijkstra's and A* pathfinding with interactive obstacle drawing, diagonal traversal, and priority-queue optimization.",
+      "Interactive C++ and SFML visualizer for Dijkstra's and A* pathfinding with dynamic obstacles, diagonal traversal, and priority-queue optimization.",
     tags: ["C++", "SFML", "A*", "Dijkstra", "DSA"],
     code: "https://github.com/shashank2401/pathfinding-visualizer-in-cpp",
   },
   {
-    id: "04",
+    id: "03",
     title: "LZW Text File Compressor",
     category: "Algorithms",
     description:
-      "Lossless file compression utility implemented from scratch in C++ using the Lempel–Ziv–Welch dictionary algorithm, achieving ~44% size reduction on text corpora.",
+      "Lossless text compression utility built from scratch in C++ using the Lempel–Ziv–Welch dictionary algorithm, achieving ~44% size reduction on real-world files.",
     tags: ["C++", "LZW", "Compression", "OOP"],
     code: "https://github.com/shashank2401/file-compressor-in-cpp",
-  },
-  {
-    id: "05",
-    title: "SWCC Prediction with ANNs",
-    category: "Machine Learning",
-    description:
-      "Artificial Neural Network pipeline predicting Soil-Water Characteristic Curve parameters from geotechnical soil properties for slope stability modeling.",
-    tags: ["Python", "TensorFlow", "Neural Networks", "Data Analysis"],
-    code: "https://github.com/shashank2401/swcc-prediction-using-ann",
-  },
-  {
-    id: "06",
-    title: "Weather App",
-    category: "Frontend",
-    description:
-      "Responsive weather client with city autocomplete, geolocation forecasts, and instant Celsius/Fahrenheit toggling.",
-    tags: ["JavaScript", "HTML", "CSS", "Weather API"],
-    demo: "https://weather-app-zeta-three-62.vercel.app/",
-    code: "https://github.com/shashank2401/weather-app",
   },
 ];
 
 export const SKILLS = [
   {
     group: "Languages",
-    items: ["C++", "C", "Python", "JavaScript", "Java", "HTML / CSS"],
+    items: ["C++", "Python", "TypeScript", "JavaScript", "Java", "C"],
   },
   {
-    group: "Frameworks & Libraries",
-    items: ["React", "Tailwind CSS", "Framer Motion", "SFML", "NumPy", "Pandas"],
+    group: "Frameworks & Stack",
+    items: ["React", "Node.js", "Vite", "Tailwind CSS", "AI Agents", "REST APIs"],
   },
   {
-    group: "Tools & Focus",
-    items: [
-      "Git & GitHub",
-      "VS Code",
-      "Jupyter",
-      "Competitive Programming",
-      "Data Structures & Algorithms",
-      "Machine Learning",
-    ],
+    group: "Tools & Fundamentals",
+    items: ["Git & GitHub", "Linux", "Docker", "Data Structures & Algorithms", "System Design"],
   },
 ];
 

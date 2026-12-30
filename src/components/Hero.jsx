@@ -33,10 +33,10 @@ export default function Hero() {
             className="font-mono-meta text-xs uppercase tracking-[0.2em] mb-5"
             style={{ color: "var(--accent)" }}
           >
-            {PROFILE.role} · {PROFILE.institution}
+            {PROFILE.subtitle}
           </p>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-[3.55rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[var(--ink)] mb-6">
+          <h1 className="text-4xl sm:text-5xl lg:text-[3.6rem] font-semibold tracking-[-0.03em] leading-[1.06] text-[var(--ink)] mb-6">
             {PROFILE.headlineLead}{" "}
             <span
               className="font-serif-display italic font-normal text-[1.1em] tracking-[-0.01em]"
@@ -79,7 +79,10 @@ export default function Hero() {
             </a>
           </div>
 
-          <div className="flex flex-wrap items-center gap-5 pt-2 border-t w-full max-w-md" style={{ borderColor: "var(--border-subtle)" }}>
+          <div
+            className="flex flex-wrap items-center gap-6 pt-3 border-t w-full max-w-sm"
+            style={{ borderColor: "var(--border-subtle)" }}
+          >
             <a
               href={PROFILE.socials.github}
               target="_blank"
@@ -101,17 +104,6 @@ export default function Hero() {
             >
               <XIcon className="w-3.5 h-3.5" />
               <span>{PROFILE.handle}</span>
-              <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
-            </a>
-
-            <a
-              href={PROFILE.socials.codolio}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium transition-colors duration-200 hover:text-[var(--ink)]"
-              style={{ color: "var(--ink-secondary)" }}
-            >
-              <span>Codolio</span>
               <ArrowUpRight className="w-3.5 h-3.5 opacity-60" />
             </a>
           </div>
@@ -160,7 +152,7 @@ export default function Hero() {
                   color: "var(--ink-secondary)",
                 }}
               >
-                IIT BHU &apos;27
+                ex-Microsoft Intern
               </span>
             </div>
           </div>

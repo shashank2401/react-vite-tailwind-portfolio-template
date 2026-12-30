@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
-import { CP_HIGHLIGHTS, PROFILE } from "../data/profile";
+import { CP_RECOGNITIONS } from "../data/profile";
 import { useCpStats } from "../hooks/useCpStats";
 
 function PlatformCard({ platform, index, loading }) {
@@ -171,7 +171,11 @@ function PlatformCard({ platform, index, loading }) {
               className="font-mono-meta font-medium"
               style={{ color: "var(--ink-secondary)" }}
             >
-              {name === "CodeChef" ? "codechef.com" : name === "LeetCode" ? "leetcode.com" : "codeforces.com"}
+              {name === "CodeChef"
+                ? "codechef.com"
+                : name === "LeetCode"
+                ? "leetcode.com"
+                : "codeforces.com"}
             </span>
           </div>
         )}
@@ -187,32 +191,20 @@ export default function CompetitiveProgramming() {
   return (
     <section id="ratings" className="py-20 sm:py-24 px-4 sm:px-6">
       <div className="mx-auto max-w-5xl">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
-          <div>
-            <p
-              className="font-mono-meta text-xs uppercase tracking-[0.2em] mb-3"
-              style={{ color: "var(--accent)" }}
-            >
-              01 / Competitive Programming
-            </p>
-            <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
-              Ratings & Problem Solving
-            </h2>
-          </div>
-          <a
-            href={PROFILE.socials.codolio}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-200 hover:text-[var(--ink)]"
-            style={{ color: "var(--ink-secondary)" }}
+        <div className="mb-12">
+          <p
+            className="font-mono-meta text-xs uppercase tracking-[0.2em] mb-3"
+            style={{ color: "var(--accent)" }}
           >
-            <span>Full breakdown on Codolio</span>
-            <ArrowUpRight className="w-4 h-4" />
-          </a>
+            01 / Competitive Programming
+          </p>
+          <h2 className="text-3xl sm:text-4xl font-semibold tracking-[-0.025em] text-[var(--ink)]">
+            Ratings & Problem Solving
+          </h2>
         </div>
 
         {/* 3-Column Platform Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 mb-6">
           {platforms.map((platform, idx) => (
             <PlatformCard
               key={platform.name}
@@ -223,54 +215,33 @@ export default function CompetitiveProgramming() {
           ))}
         </div>
 
-        {/* Editorial Highlights List */}
+        {/* Understated Contest Recognition Strip */}
         <motion.div
-          initial={{ opacity: 0, y: 16 }}
+          initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-60px" }}
+          viewport={{ once: true, margin: "-40px" }}
           transition={{ duration: 0.45 }}
-          className="surface-card rounded-2xl p-6 sm:p-7"
+          className="grid grid-cols-1 md:grid-cols-2 gap-4"
         >
-          <div className="flex items-center justify-between mb-5">
-            <h3
-              className="font-mono-meta text-xs uppercase tracking-[0.16em]"
-              style={{ color: "var(--ink-muted)" }}
+          {CP_RECOGNITIONS.map((item) => (
+            <div
+              key={item.event}
+              className="surface-card rounded-xl px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
             >
-              Notable Finishes & Milestones
-            </h3>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-1">
-            {CP_HIGHLIGHTS.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group flex items-baseline justify-between gap-4 py-3 border-b transition-colors"
-                style={{ borderColor: "var(--border-subtle)" }}
+              <span
+                className="font-mono-meta text-xs font-semibold tracking-tight"
+                style={{ color: "var(--accent)" }}
               >
-                <div className="flex items-baseline gap-3.5 min-w-0">
-                  <span
-                    className="font-mono-meta text-xs font-semibold flex-shrink-0 w-20 tabular-nums"
-                    style={{ color: "var(--accent)" }}
-                  >
-                    {item.metric}
-                  </span>
-                  <span
-                    className="text-sm leading-snug transition-colors group-hover:text-[var(--ink)]"
-                    style={{ color: "var(--ink-secondary)" }}
-                  >
-                    {item.label}
-                  </span>
-                </div>
-                <ArrowUpRight
-                  className="w-3.5 h-3.5 flex-shrink-0 opacity-40 transition-all duration-200 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  style={{ color: "var(--ink)" }}
-                />
-              </a>
-            ))}
-          </div>
+                {item.event}
+              </span>
+              <span
+                className="text-xs sm:text-sm"
+                style={{ color: "var(--ink-secondary)" }}
+              >
+                {item.detail}
+              </span>
+            </div>
+          ))}
         </motion.div>
       </div>
     </section>
