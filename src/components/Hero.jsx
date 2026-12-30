@@ -152,7 +152,7 @@ export default function Hero() {
                   color: "var(--ink-secondary)",
                 }}
               >
-                ex-Microsoft Intern
+                IIT BHU
               </span>
             </div>
           </div>
